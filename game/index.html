@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Drift — Survey of the Ember Expanse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud-top">
+    <div class="hud-block" id="hud-title">RSV KESTREL</div>
+    <div class="hud-block bar-block">
+      <label>FUEL</label>
+      <div class="bar"><div id="fuel-fill" class="bar-fill fuel"></div></div>
+      <span id="fuel-text">100</span>
+    </div>
+    <div class="hud-block bar-block">
+      <label>HULL</label>
+      <div class="bar"><div id="hull-fill" class="bar-fill hull"></div></div>
+      <span id="hull-text">100</span>
+    </div>
+    <div class="hud-block stat"><label>CREDITS</label><span id="hud-credits">0 cr</span></div>
+    <div class="hud-block stat"><label>ORE</label><span id="hud-ore">0 ore</span></div>
+    <div class="hud-block stat"><label>SURVEY</label><span id="hud-survey">0/6 planets</span></div>
+    <div class="hud-block stat"><label>RELICS</label><span id="hud-relics">0/3 relics</span></div>
+    <div class="hud-block stat clock"><span id="hud-clock">FLARE IN 12:00</span></div>
+  </div>
+
+  <div id="objectives-panel">
+    <h2>OBJECTIVES</h2>
+    <ul id="objectives"></ul>
+  </div>
+
+  <div id="log-panel">
+    <h2>DISCOVERY LOG</h2>
+    <ul id="log-list"></ul>
+  </div>
+
+  <div id="banner"></div>
+
+  <div id="hint-bar">
+    <span><b>W A S D / ←↑→↓</b> thrust + steer</span>
+    <span><b>CLICK</b> fly to point</span>
+    <span><b>SPACE / E</b> scan</span>
+    <span><b>S</b> brake</span>
+    <span><b>P</b> pause</span>
+    <span><b>M</b> sound</span>
+    <button id="mute-button" type="button">SOUND ON</button>
+  </div>
+
+  <div id="overlay-title" class="overlay">
+    <div class="overlay-card">
+      <p class="kicker">MAKE.FUN — BEST SPACE EXPLORATION GAME</p>
+      <h1>KESTREL DRIFT</h1>
+      <p class="subtitle">A survey of the Ember Expanse</p>
+      <p class="brief">The star Ember will flare in twelve minutes. Pilot the survey ship
+      <b>RSV Kestrel</b> through its six planets, scan each world, log the three lost
+      relics, and mine ore to sell at Beacon Kestrel. Fuel burns when you thrust —
+      plan the route, or drift home on fumes.</p>
+      <ul class="brief-list">
+        <li>Survey all 6 planets — <b>+150 cr</b> each</li>
+        <li>Log all 3 relics — <b>+300 cr</b> each</li>
+        <li>Ore sells at Beacon Kestrel — <b>25 cr</b> a unit</li>
+        <li>Full survey before the flare — <b>+500 cr</b> bonus</li>
+      </ul>
+      <p class="launch">CLICK OR PRESS ENTER TO LAUNCH</p>
+    </div>
+  </div>
+
+  <div id="overlay-end" class="overlay hidden">
+    <div class="overlay-card">
+      <h1 id="end-title">MISSION REPORT</h1>
+      <div id="end-report"></div>
+      <p class="launch">PRESS R TO FLY AGAIN</p>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { startGame } from './src/main.js';
+startGame();
+</script>
+</body>
+</html>

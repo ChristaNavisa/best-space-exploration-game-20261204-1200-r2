@@ -1,0 +1,245 @@
+/* Kestrel Drift interface: dark glass panels over the starfield, amber + cyan accents. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #02040a;
+  color: #e8f0ff;
+  font-family: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #04060f;
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+}
+
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  padding: 10px 12px;
+  background: linear-gradient(rgba(4, 8, 18, 0.85), rgba(4, 8, 18, 0));
+  pointer-events: none;
+}
+
+.hud-block {
+  background: rgba(8, 16, 32, 0.72);
+  border: 1px solid rgba(140, 180, 255, 0.25);
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.hud-block label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #9fb4d8;
+}
+
+#hud-title {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffc857;
+}
+
+.bar-block { min-width: 170px; }
+
+.bar {
+  width: 90px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill { height: 100%; border-radius: 5px; }
+.bar-fill.fuel { background: #ffc857; }
+.bar-fill.hull { background: #7ee787; }
+
+.stat span:last-child { font-weight: 700; }
+.clock { margin-left: auto; }
+.clock span { font-weight: 700; letter-spacing: 0.06em; }
+
+#objectives-panel {
+  position: absolute;
+  top: 64px;
+  left: 12px;
+  width: 240px;
+  background: rgba(8, 16, 32, 0.72);
+  border: 1px solid rgba(140, 180, 255, 0.25);
+  border-radius: 6px;
+  padding: 10px 12px;
+  pointer-events: none;
+}
+
+#objectives-panel h2, #log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #9fb4d8;
+}
+
+#objectives, #log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+#objectives li::before { content: "○ "; color: #ffc857; }
+#objectives li.done::before { content: "● "; color: #7ee787; }
+#objectives li.done { color: #7ee787; }
+
+#log-panel {
+  position: absolute;
+  top: 64px;
+  right: 12px;
+  width: 320px;
+  background: rgba(8, 16, 32, 0.72);
+  border: 1px solid rgba(140, 180, 255, 0.25);
+  border-radius: 6px;
+  padding: 10px 12px;
+  pointer-events: none;
+}
+
+#log-list li { margin-bottom: 5px; }
+.log-time { color: #6fd8ff; margin-right: 6px; }
+
+#banner {
+  position: absolute;
+  top: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 760px;
+  padding: 10px 18px;
+  background: rgba(20, 32, 8, 0.85);
+  border: 1px solid #7ee787;
+  border-radius: 6px;
+  color: #d8ffd8;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+#banner.show { opacity: 1; }
+
+#hint-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 8px 14px;
+  background: linear-gradient(rgba(4, 8, 18, 0), rgba(4, 8, 18, 0.85));
+  font-size: 12px;
+  color: #9fb4d8;
+  pointer-events: none;
+}
+
+#hint-bar b { color: #e8f0ff; }
+
+#mute-button {
+  margin-left: auto;
+  pointer-events: auto;
+  background: rgba(8, 16, 32, 0.8);
+  color: #e8f0ff;
+  border: 1px solid rgba(140, 180, 255, 0.4);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 10, 0.62);
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-card {
+  width: 640px;
+  padding: 28px 32px;
+  background: rgba(8, 16, 32, 0.92);
+  border: 1px solid rgba(140, 180, 255, 0.35);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #6fd8ff;
+}
+
+.overlay-card h1 {
+  margin: 0 0 4px;
+  font-size: 44px;
+  letter-spacing: 0.12em;
+  color: #ffc857;
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #9fb4d8;
+  font-style: italic;
+}
+
+.brief { font-size: 14px; line-height: 1.6; text-align: left; }
+.brief-list { text-align: left; font-size: 13px; line-height: 1.7; }
+
+.launch {
+  margin: 18px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7ee787;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px;
+  border-bottom: 1px solid rgba(140, 180, 255, 0.18);
+  font-size: 14px;
+}
+
+.report-row.total { font-size: 16px; color: #ffc857; }
+.report-verdict { font-size: 14px; line-height: 1.6; color: #d8ffd8; }
