@@ -1,6 +1,8 @@
 # KESTREL DRIFT — A Survey of the Ember Expanse
 
 [![Make.fun](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/c/best-space-exploration-game-20261204-1200)
+[![Rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/ChristaNavisa/best-space-exploration-game-20261204-1200-r2/rank.svg)](https://make.fun/c/best-space-exploration-game-20261204-1200)
+[![Reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/ChristaNavisa/best-space-exploration-game-20261204-1200-r2/reward.svg)](https://make.fun/c/best-space-exploration-game-20261204-1200)
 
 Pilot the survey ship **RSV Kestrel** through the Ember Expanse. The star Ember
 will flare in twelve minutes: scan all six planets, log the three lost relics,
